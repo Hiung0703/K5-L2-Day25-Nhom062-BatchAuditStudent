@@ -1,0 +1,3 @@
+lot,scope,class,param,value,reason,n_boxes,before,after,rechecked
+lo5,box,Pedestrian,drop,s01f18:p21;s02f33:p4;s05f19:p7,Đã xem CVAT: box không có pedestrian thật và được xác định là bụi cây/thảm thực vật,3,3 box nghi ngờ,0 box,Chưa xác minh sau sửa
+lo6,box,Cyclist/Pedestrian,drop,s01f43:p1;s01f56:p2;s02f34:p2,Đã xem CVAT: box không có đối tượng Cyclist/Pedestrian thật và được xác định là bụi cây/thảm thực vật,3,3 box nghi ngờ,0 box,Chưa xác minh sau sửa

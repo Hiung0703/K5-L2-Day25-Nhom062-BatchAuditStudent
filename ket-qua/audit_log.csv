@@ -1,0 +1,19 @@
+lot,frame,box_id,class,pass,reviewer,opened,code,level,scope,fixed,note
+lo1,s01f59,p17,Pedestrian,2,P1,Y,E3,chinh,batch,N,Nhận xét nhóm: box có khả năng là bụi cây/thảm thực vật bị nhận nhầm thành Pedestrian; cần xác minh bằng point cloud và camera.
+lo1,s03f21,p3,Car,2,P1,Y,E3,chinh,batch,N,Nhận xét nhóm: nhiều box Car có khả năng là box thừa hoặc nhận nhầm xe; cần xác minh có xe thật và box có bao đúng xe không.
+lo1,s01f29,p5,Car,2,P1,Y,E2,chinh,batch,N,Nhận xét nhóm: nhiều box Car có khả năng là box thừa hoặc nhận nhầm xe; cần xác minh có xe thật và box có bao đúng xe không.
+lo2,s01f05,p3,Cyclist,2,P1,Y,E3,chinh,batch,N,Nhận xét nhóm: box có khả năng là bụi cây/thảm thực vật bị nhận nhầm thành Cyclist; cần xác minh bằng point cloud và camera.
+lo2,s01f44,p6,Cyclist,2,P1,Y,E3,chinh,batch,N,Nhận xét nhóm: box có khả năng là bụi cây/thảm thực vật bị nhận nhầm thành Cyclist; cần xác minh bằng point cloud và camera.
+lo2,s03f33,p6,Cyclist,2,P1,Y,E3,chinh,batch,N,Nhận xét nhóm: box có khả năng là bụi cây/thảm thực vật bị nhận nhầm thành Cyclist; cần xác minh bằng point cloud và camera.
+lo3,s03f14,p10,Car,2,P2,Y,E3,chinh,batch,N,Nhận xét nhóm: nhiều box Car có khả năng là box thừa hoặc nhận nhầm xe; cần xác minh có xe thật và box có bao đúng xe không.
+lo3,s03f45,p23,Pedestrian,2,P2,Y,E3,chinh,batch,N,Nhận xét nhóm: box có khả năng là bụi cây/thảm thực vật bị nhận nhầm thành Pedestrian; cần xác minh bằng point cloud và camera.
+lo3,s01f33,p3,Cyclist,2,P2,Y,E2,chinh,batch,N,Nhận xét nhóm: box có khả năng là bụi cây/thảm thực vật bị nhận nhầm thành Cyclist; cần xác minh bằng point cloud và camera.
+lo4,s02f06,p1,Car,2,P2,Y,E3,chinh,batch,N,Nhận xét nhóm: nhiều box Car có khả năng là box thừa hoặc nhận nhầm xe; cần xác minh có xe thật và box có bao đúng xe không.
+lo4,s02f27,p10,Car,2,P2,Y,E3,chinh,batch,N,Nhận xét nhóm: nhiều box Car có khả năng là box thừa hoặc nhận nhầm xe; cần xác minh có xe thật và box có bao đúng xe không.
+lo4,s03f52,p4,Car,2,P2,Y,E3,chinh,batch,N,Nhận xét nhóm: nhiều box Car có khả năng là box thừa hoặc nhận nhầm xe; cần xác minh có xe thật và box có bao đúng xe không.
+lo5,s01f18,p21,Pedestrian,2,P3,Y,E3,chinh,batch,Y,Nhận xét nhóm: box có khả năng là bụi cây/thảm thực vật bị nhận nhầm thành Pedestrian; cần xác minh bằng point cloud và camera.
+lo5,s02f33,p4,Pedestrian,2,P3,Y,E3,chinh,batch,Y,Nhận xét nhóm: box có khả năng là bụi cây/thảm thực vật bị nhận nhầm thành Pedestrian; cần xác minh bằng point cloud và camera.
+lo5,s05f19,p7,Pedestrian,2,P3,Y,E3,chinh,batch,Y,Nhận xét nhóm: box có khả năng là bụi cây/thảm thực vật bị nhận nhầm thành Pedestrian; cần xác minh bằng point cloud và camera.
+lo6,s01f43,p1,Pedestrian,2,P3,Y,E2,chinh,batch,Y,Nhận xét nhóm: box có khả năng là bụi cây/thảm thực vật bị nhận nhầm thành Pedestrian; cần xác minh bằng point cloud và camera.
+lo6,s01f56,p2,Cyclist,2,P3,Y,E2,chinh,batch,Y,Nhận xét nhóm: box có khả năng là bụi cây/thảm thực vật bị nhận nhầm thành Cyclist; cần xác minh bằng point cloud và camera.
+lo6,s02f34,p2,Cyclist,2,P3,Y,E2,chinh,batch,Y,Nhận xét nhóm: box có khả năng là bụi cây/thảm thực vật bị nhận nhầm thành Cyclist; cần xác minh bằng point cloud và camera.

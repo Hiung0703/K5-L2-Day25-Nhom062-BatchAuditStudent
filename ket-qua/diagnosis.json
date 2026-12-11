@@ -1,0 +1,11 @@
+{
+  "group": "062",
+  "lots": {
+    "lo1": {"flag": true, "type": "L-XY", "scope": "Car/Cyclist/Pedestrian", "fix": {}, "evidence": "batch_report_sau_sua.json còn L-Z và L-XY; audit mở 3 box.", "verdict": "Rework", "root_cause": "model", "opened": 3, "final_file": ""},
+    "lo2": {"flag": true, "type": "L-XY", "scope": "Car/Truck/Cyclist/Pedestrian", "fix": {}, "evidence": "batch_report_sau_sua.json còn L-XY; audit mở 3 box.", "verdict": "Rework", "root_cause": "model", "opened": 3, "final_file": ""},
+    "lo3": {"flag": true, "type": "L-YAW", "scope": "Cyclist/Car", "fix": {}, "evidence": "batch_report_sau_sua.json còn L-Z và L-YAW, reverse_rate=0.412.", "verdict": "Rework", "root_cause": "model", "opened": 3, "final_file": ""},
+    "lo4": {"flag": true, "type": "L-SIZE", "scope": "Car/Cyclist/Pedestrian", "fix": {}, "evidence": "batch_report_sau_sua.json còn L-Z, L-SIZE và L-OTHER.", "verdict": "Rework", "root_cause": "model", "opened": 3, "final_file": ""},
+    "lo5": {"flag": true, "type": "L-SIZE", "scope": "Pedestrian", "fix": {}, "evidence": "batch_report_sau_sua.json còn L-SIZE; lo5_fixed.json đã loại 3 box theo fix_log.csv.", "verdict": "Rework", "root_cause": "model", "opened": 3, "final_file": "lo5_fixed.json"},
+    "lo6": {"flag": true, "type": "L-Z", "scope": "Car/Cyclist", "fix": {}, "evidence": "batch_report_sau_sua.json còn L-Z; lo6_fixed.json đã loại 3 box theo fix_log.csv.", "verdict": "Rework", "root_cause": "model", "opened": 3, "final_file": "lo6_fixed.json"}
+  }
+}

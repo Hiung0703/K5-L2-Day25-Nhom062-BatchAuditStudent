@@ -124,7 +124,108 @@ def batch_rule_base(lot, ctx):
     return {"flag": flag, "type": "L-Z" if flag else "L-NONE", "evidence": evidence}
 
 
-# Add batch_rule_* for the other lot-level types you planned (L-YAW, L-SIZE, L-XY, ...).
+def _class_groups(lot):
+    return {cls: [box for box in lot if box["label"] == cls] for cls in SIZES}
+
+
+def batch_rule_size(lot, ctx):
+    """Flag a class whose median geometry or in-range rate is anomalous."""
+    evidence, flagged = {}, False
+    for cls, boxes in _class_groups(lot).items():
+        if len(boxes) < 5:
+            continue
+        medians = {key: statistics.median(box[key] for box in boxes) for key in "lwh"}
+        in_range = sum(
+            all(low <= box[key] <= high for key, (low, high) in zip("lwh", SIZES[cls]))
+            for box in boxes
+        ) / len(boxes)
+        prefix = cls.lower()
+        evidence[f"median_l_{prefix}"] = round(medians["l"], 3)
+        evidence[f"median_w_{prefix}"] = round(medians["w"], 3)
+        evidence[f"median_h_{prefix}"] = round(medians["h"], 3)
+        evidence[f"in_range_rate_{prefix}"] = round(in_range, 3)
+        # The strict table rate is a descriptive metric.  A lot-level size
+        # warning needs a stronger signal so ordinary occlusion does not
+        # turn into a false batch alarm.
+        if in_range < 0.35 or any(
+            not low * 0.85 <= medians[key] <= high * 1.15
+            for key, (low, high) in zip("lwh", SIZES[cls])
+        ):
+            flagged = True
+            evidence[f"flagged_{prefix}"] = True
+    return {"flag": flagged, "type": "L-SIZE" if flagged else "L-NONE", "evidence": evidence}
+
+
+def batch_rule_xy(lot, ctx):
+    """Compare box centres with the median LiDAR point inside each box."""
+    # Visible LiDAR is not centred in a cuboid: normal Cars have a larger
+    # point-cloud offset than small objects.  These limits were calibrated
+    # from the clean-looking baseline distribution and remain stricter for
+    # Cyclist/Pedestrian boxes.
+    limits = {"Car": 1.5, "Truck": 1.0, "Bus": 1.0, "Cyclist": 0.3, "Pedestrian": 0.3}
+    evidence, flagged = {}, False
+    for cls, boxes in _class_groups(lot).items():
+        offsets = []
+        for box in boxes:
+            points = ctx.points_in(box)
+            if len(points) >= 5:
+                centre = np.median(points[:, :2], axis=0)
+                offsets.append(float(np.hypot(centre[0] - box["x"], centre[1] - box["y"])))
+        if len(offsets) < 5:
+            continue
+        median_offset = statistics.median(offsets)
+        prefix = cls.lower()
+        evidence[f"n_xy_{prefix}"] = len(offsets)
+        evidence[f"median_xy_offset_{prefix}"] = round(median_offset, 3)
+        if median_offset > limits[cls]:
+            flagged = True
+            evidence[f"flagged_{prefix}"] = True
+    return {"flag": flagged, "type": "L-XY" if flagged else "L-NONE", "evidence": evidence}
+
+
+def batch_rule_yaw(lot, ctx):
+    """Flag Cyclist headings that oppose the nearest Car within eight metres."""
+    evidence, flagged = {}, False
+    cyclists = [box for box in lot if box["label"] == "Cyclist"]
+    comparisons = []
+    for cyclist in cyclists:
+        cars = [box for box in ctx.neighbors(cyclist, 8.0) if box["label"] == "Car"]
+        if not cars:
+            continue
+        nearest = min(cars, key=lambda box: math.hypot(box["x"] - cyclist["x"], box["y"] - cyclist["y"]))
+        delta = abs((cyclist["yaw"] - nearest["yaw"] + math.pi) % math.tau - math.pi)
+        comparisons.append(delta > math.radians(135))
+    if len(comparisons) >= 5:
+        reverse_rate = sum(comparisons) / len(comparisons)
+        evidence["n_cyclist_car_pairs"] = len(comparisons)
+        evidence["reverse_rate"] = round(reverse_rate, 3)
+        if reverse_rate >= 0.35:
+            flagged = True
+    return {"flag": flagged, "type": "L-YAW" if flagged else "L-NONE", "evidence": evidence}
+
+
+def batch_rule_error_rates(lot, ctx):
+    """Summarise repeated box-level warnings without replacing visual confirmation."""
+    evidence, flagged = {}, False
+    rules = [(name, rule) for name, rule in globals().items()
+             if name.startswith("rule_") and callable(rule)]
+    counts = {f"E{number}": 0 for number in range(1, 9)}
+    for box in lot:
+        for _, rule in rules:
+            for code in rule(box, ctx):
+                counts[code] += 1
+    if not lot:
+        return {"flag": False, "type": "L-NONE", "evidence": {}}
+    for code, count in counts.items():
+        rate = count / len(lot)
+        evidence[f"rate_{code.lower()}"] = round(rate, 3)
+        evidence[f"n_{code.lower()}"] = count
+        # E2 is already represented by the dedicated L-Z rule.  Excluding it
+        # here keeps one lot from being overwritten by a duplicate generic
+        # warning while retaining repeated E3/E6/etc. as L-OTHER evidence.
+        if code != "E2" and count >= 5 and rate >= 0.25:
+            flagged = True
+    return {"flag": flagged, "type": "L-OTHER" if flagged else "L-NONE", "evidence": evidence}
 
 
 def read_lot(path):
